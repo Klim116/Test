@@ -162,6 +162,13 @@ function initializeBridge() {
                         window.unityInstance = unityInstance
                         CANVAS.focus()
                         flushMessageQueue()
+                        // Страховка на уровне шаблона: если из игры game_ready не придёт,
+                        // платформа не снимет лоадер. Отправляем один раз, без дубля.
+                        setTimeout(() => {
+                            if (window.__gameReadySent) return
+                            window.__gameReadySent = true
+                            try { bridge.platform.sendMessage('game_ready') } catch (e) { }
+                        }, 4000)
                     })
                     .catch((error) => {
                         console.error(error)
