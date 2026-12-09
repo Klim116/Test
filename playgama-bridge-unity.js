@@ -125,7 +125,7 @@ document.head.appendChild(bridgeScript)
 function initializeBridge() {
     clearTimeout(bridgeTimeout)
     bridge.engine = 'unity'
-    bridge.gameVersion = '0.1.0'
+    bridge.gameVersion = '0.1'
     bridge
         .initialize()
         .then(() => {
@@ -142,18 +142,18 @@ function initializeBridge() {
             }
 
             let unityLoader = document.createElement('script')
-            unityLoader.src = 'Build/Play Gama Eject.loader.js'
+            unityLoader.src = 'Build/EscapeFromItalianAnimals-PlayGama.loader.js'
             unityLoader.onload = () => {
                 createUnityInstance(
                     CANVAS,
                     {
-                        dataUrl: 'Build/Play Gama Eject.data.unityweb',
-                        frameworkUrl: 'Build/Play Gama Eject.framework.js.unityweb',
-                        codeUrl: 'Build/Play Gama Eject.wasm.unityweb',
+                        dataUrl: 'Build/EscapeFromItalianAnimals-PlayGama.data.unityweb',
+                        frameworkUrl: 'Build/EscapeFromItalianAnimals-PlayGama.framework.js.unityweb',
+                        codeUrl: 'Build/EscapeFromItalianAnimals-PlayGama.wasm.unityweb',
                         streamingAssetsUrl: 'StreamingAssets',
                         companyName: 'DefaultCompany',
-                        productName: 'YeetTheDriver',
-                        productVersion: '0.1.0',
+                        productName: 'Escape from Italian Animals',
+                        productVersion: '0.1',
                         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
                         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
                     },
@@ -162,13 +162,6 @@ function initializeBridge() {
                         window.unityInstance = unityInstance
                         CANVAS.focus()
                         flushMessageQueue()
-                        // Страховка на уровне шаблона: если из игры game_ready не придёт,
-                        // платформа не снимет лоадер. Отправляем один раз, без дубля.
-                        setTimeout(() => {
-                            if (window.__gameReadySent) return
-                            window.__gameReadySent = true
-                            try { bridge.platform.sendMessage('game_ready') } catch (e) { }
-                        }, 4000)
                     })
                     .catch((error) => {
                         console.error(error)

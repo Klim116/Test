@@ -2,31 +2,15 @@
     "$schema": "https://bridge.playgama.com/v2/stable/schema.json",
     "advertisement": {
         "interstitial": {
-            "placements": [
-                { "id": "level_completed" },
-                { "id": "pause_menu" }
-            ],
-            "placementFallback": "level_completed",
-            "preloadOnStart": "level_completed"
+            "preloadOnStart": true
         },
         "rewarded": {
-            "placements": [
-                { "id": "double_coins" }
-            ],
-            "placementFallback": "double_coins",
-            "preloadOnStart": "double_coins"
+            "preloadOnStart": true
         },
-        "useBuiltInErrorPopup": true
+        "useBuiltInErrorPopup": true,
+        "backfillId": ""
     },
     "payments": [],
     "leaderboards": [],
-    "social": {
-        "shares": [
-            {
-                "id": "score",
-                "url": "https://vk.ru/games/app54939472"
-            }
-        ]
-    },
     "sendAnalyticsEvents": true
 }
