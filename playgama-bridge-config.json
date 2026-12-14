@@ -19,7 +19,24 @@
         "useBuiltInErrorPopup": true
     },
     "payments": [],
-    "leaderboards": [],
+    "saas": {
+        "publicToken": "cmwxy6c4o088vno0hgfzjdgdf",
+        "leaderboards": {
+            "platforms": ["playgama", "qa_tool"]
+        }
+    },
+    "leaderboards": [
+        { "id": "track_apple" },
+        { "id": "track_basketball" },
+        { "id": "track_billiard" },
+        { "id": "track_bowling" },
+        { "id": "track_cat" },
+        { "id": "track_cup" },
+        { "id": "track_darts" },
+        { "id": "track_frogporta" },
+        { "id": "track_newyear" },
+        { "id": "track_soccer" }
+    ],
     "social": {
         "shares": [
             {
